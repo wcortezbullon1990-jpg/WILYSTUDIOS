@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WilyStudios | Paquetes de Pistas Musicales</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @keyframes fondoNavidadAnoNuevo {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes flotarLuz {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(28px, -22px) scale(1.08); }
+    }
+
+    @keyframes aparecerSuave {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulsoBrillo {
+      0%, 100% { box-shadow: 0 8px 26px rgba(34, 197, 94, 0.38); }
+      50% { box-shadow: 0 10px 36px rgba(250, 204, 21, 0.62); }
+    }
+
+    @keyframes brilloLogo {
+      0%, 100% { box-shadow: 0 0 26px rgba(239, 68, 68, 0.65), 0 0 42px rgba(250, 204, 21, 0.45); }
+      50% { box-shadow: 0 0 36px rgba(250, 204, 21, 0.85), 0 0 52px rgba(34, 197, 94, 0.55); }
+    }
+
+    @keyframes parpadeoLuces {
+      0%, 100% { opacity: 0.65; filter: brightness(0.95); }
+      50% { opacity: 1; filter: brightness(1.35); }
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #fffbeb;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 24px 16px 75px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.36), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(21, 128, 61, 0.36), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.24), transparent 48%),
+        linear-gradient(135deg, #2b070c, #092416, #3b0b12, #0c2b1b);
+      background-size: 300% 300%;
+      animation: fondoNavidadAnoNuevo 15s ease infinite;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 380px;
+      height: 380px;
+      top: -60px;
+      left: -60px;
+      background: rgba(239, 68, 68, 0.32);
+      animation: flotarLuz 11s ease-in-out infinite;
+    }
+
+    body::after {
+      width: 400px;
+      height: 400px;
+      bottom: -80px;
+      right: -80px;
+      background: rgba(250, 204, 21, 0.28);
+      animation: flotarLuz 13s ease-in-out infinite reverse;
+    }
+
+    .guirnalda-luces {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .foco {
+      width: 12px;
+      height: 16px;
+      border-radius: 50% 50% 45% 45%;
+      animation: parpadeoLuces 1.8s infinite alternate;
+    }
+
+    .foco:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+    .foco:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 12px #facc15; animation-delay: 0.4s; }
+    .foco:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.8s; }
+    .foco:nth-child(4n+4) { background: #ffffff; box-shadow: 0 0 12px #ffffff; animation-delay: 1.2s; }
+
+    #canvas-navidad {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+      animation: aparecerSuave 0.6s ease-out both;
+    }
+
+    header {
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(54, 10, 17, 0.9), rgba(10, 34, 22, 0.92));
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      border-radius: 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(239, 68, 68, 0.25);
+    }
+
+    .portada-wrap {
+      position: relative;
+      width: 100%;
+      background: #090c12;
+      border-bottom: 2px solid rgba(250, 204, 21, 0.65);
+    }
+
+    .portada-img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header-body {
+      padding: 0 20px 32px;
+      position: relative;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: -54px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-img {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #facc15;
+      background: #090c12;
+      animation: brilloLogo 3.2s ease-in-out infinite;
+    }
+
+    .logo-fallback {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #facc15, #16a34a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #facc15;
+      animation: brilloLogo 3.2s ease-in-out infinite;
+    }
+
+    .badge-navidad {
+      display: inline-block;
+      background: linear-gradient(90deg, #dc2626, #b91c1c, #15803d);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      font-size: 0.88rem;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.45);
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      background: linear-gradient(90deg, #fef08a, #fca5a5, #fde047, #86efac);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #fef3c7;
+      margin-bottom: 20px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #ffffff;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: 2px solid #fde047;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulsoBrillo 2.6s infinite;
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .icono-wa {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .grid-planes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: linear-gradient(160deg, rgba(12, 42, 27, 0.9), rgba(45, 10, 16, 0.88));
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #fde047;
+      box-shadow: 0 18px 38px rgba(250, 204, 21, 0.25);
+    }
+
+    .card.destacado {
+      border: 2px solid #facc15;
+      background: linear-gradient(160deg, rgba(82, 14, 24, 0.92), rgba(14, 46, 29, 0.92));
+      box-shadow: 0 16px 36px rgba(220, 38, 38, 0.35);
+    }
+
+    .card h2 {
+      font-size: 1.32rem;
+      margin-bottom: 8px;
+      color: #fef08a;
+    }
+
+    .precio {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #fde047;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(250, 204, 21, 0.35);
+    }
+
+    .card p {
+      color: #fef9c3;
+      margin-bottom: 18px;
+    }
+
+    .btn-plan {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(90deg, #facc15, #eab308);
+      color: #1c1204;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #fef08a;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-plan:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .audios-box {
+      background: linear-gradient(180deg, rgba(11, 36, 23, 0.92), rgba(38, 9, 14, 0.92));
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .audios-box h2 {
+      margin-bottom: 16px;
+      color: #fde047;
+    }
+
+    .pista-item {
+      background: rgba(15, 22, 18, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pista-item:hover {
+      transform: translateX(4px);
+      border-color: #facc15;
+    }
+
+    .pista-titulo {
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+      color: #fffbeb;
+    }
+
+    audio {
+      width: 100%;
+      height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="guirnalda-luces" aria-hidden="true">
+    <span class="foco"></span><span class="foco"></span><span class="foco"></span><span class="foco"></span>
+    <span class="foco"></span><span class="foco"></span><span class="foco"></span><span class="foco"></span>
+    <span class="foco"></span><span class="foco"></span><span class="foco"></span><span class="foco"></span>
+  </div>
+
+  <canvas id="canvas-navidad"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="portada-wrap" id="portada-box">
+        <img
+          id="portada-img"
+          src="PORTADA.jpg"
+          alt="Portada WilyStudios"
+          class="portada-img"
+        />
+      </div>
+
+      <div class="header-body">
+        <div class="logo-wrap">
+          <img
+            id="logo-img"
+            src="LOGO.jpg"
+            alt="Logo WilyStudios"
+            class="logo-img"
+          />
+          <div id="logo-fallback" class="logo-fallback" style="display:none;">WS</div>
+        </div>
+
+        <div class="badge-navidad">🎄 Feliz Navidad y Prospero Ano Nuevo ✨</div>
+        <h1>WilyStudios</h1>
+        <p>Paquetes de pistas musicales listos para descargar. Escucha las muestras y pide tu paquete por WhatsApp.</p>
+        <a class="btn-wa" target="_blank" rel="noopener" href="https://wa.me/51922083206?text=Hola%20WilyStudios%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20paquetes%20de%20pistas.">
+          <svg class="icono-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>Consultar por WhatsApp (922 083 206)</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="grid-planes">
+      <div class="card">
+        <h2>🎁 Paquete Basico</h2>
+        <div class="precio">S/ 10</div>
+        <p>Incluye 8,500 pistas para tus eventos, ensayos o proyectos musicales.</p>
+        <a class="btn-plan" target="_blank" rel="noopener" href="https://wa.me/51922083206?text=Hola%20WilyStudios%2C%20quiero%20el%20Paquete%20B%C3%A1sico%20de%20S/%2010%20(8%2C500%20pistas).">
+          Pedir Paquete Basico - S/ 10
+        </a>
+      </div>
+
+      <div class="card destacado">
+        <h2>🥂 Paquete Premium</h2>
+        <div class="precio">S/ 25</div>
+        <p>Incluye 25,000 pistas con mayor variedad de temas y mixes.</p>
+        <a class="btn-plan" target="_blank" rel="noopener" href="https://wa.me/51922083206?text=Hola%20WilyStudios%2C%20quiero%20el%20Paquete%20Premium%20de%20S/%2025%20(25%2C000%20pistas).">
+          Pedir Paquete Premium - S/ 25
+        </a>
+      </div>
+    </section>
+
+    <section class="audios-box">
+      <h2>🎵 Muestras de Pistas</h2>
+      <div id="lista-pistas"></div>
+    </section>
+  </div>
+
+  <script>
+    function cargarImagenConVariantes(imgEl, nombresBase, alFallarTodo) {
+      const exts = [".jpg", ".png", ".webp", ".jpeg", ""];
+      const candidatos = [];
+      for (const base of nombresBase) {
+        for (const ext of exts) {
+          candidatos.push(base + ext);
+        }
+      }
+      let idx = 0;
+
+      function intentar() {
+        if (idx >= candidatos.length) {
+          if (alFallarTodo) alFallarTodo();
+          return;
+        }
+        imgEl.src = candidatos[idx];
+        idx++;
+      }
+
+      imgEl.onerror = intentar;
+      intentar();
+    }
+
+    cargarImagenConVariantes(
+      document.getElementById("portada-img"),
+      ["PORTADA", "portada", "aea09cc2-75ca-473f-a46e-49957de98051"],
+      () => {
+        document.getElementById("portada-box").style.display = "none";
+        document.querySelector(".logo-wrap").style.marginTop = "24px";
+      }
+    );
+
+    cargarImagenConVariantes(
+      document.getElementById("logo-img"),
+      ["LOGO", "logo", "cac995b3-39a9-4302-9b09-71b29740202d"],
+      () => {
+        document.getElementById("logo-img").style.display = "none";
+        document.getElementById("logo-fallback").style.display = "flex";
+      }
+    );
+
+    const pistas = [
+      { titulo: "AMOR DE MIS AMORES", archivo: "Audios/AMOR DE MIS AMORES.mp3" },
+      { titulo: "AMOR PROHIBIDO NI PERDON NI OLVIDO TU AMOR FUE UNA MENTIRA-MIL AMORES", archivo: "Audios/AMOR PROHIBIDO NI PERDON NI OLVIDO TU AMOR FUE UNA MENTIRA-MIL AMORES.mp3" },
+      { titulo: "AYRAMPITO", archivo: "Audios/AYRAMPITO.mp3" },
+      { titulo: "Chiquita Orgullosa - Agrupación Khalesy Luchito Montoya", archivo: "Audios/Chiquita Orgullosa - Agrupación Khalesy Luchito Montoya.mp3" },
+      { titulo: "Claveles de la cumbia Mix haciendo el amor", archivo: "Audios/Claveles de la cumbia Mix haciendo el amor.mp3" },
+      { titulo: "COSITAS BUENAS COSITAS MALAS", archivo: "Audios/COSITAS BUENAS COSITAS MALAS.mp3" },
+      { titulo: "EL CERVECERO", archivo: "Audios/EL CERVECERO.mp3" },
+      { titulo: "EL PERFUME", archivo: "Audios/EL PERFUME.mp3" },
+      { titulo: "ELLA SABE POR QUIEN LLORA", archivo: "Audios/ELLA SABE POR QUIEN LLORA.mp3" },
+      { titulo: "ERES COMO LA CERVEZA", archivo: "Audios/ERES COMO LA CERVEZA.mp3" },
+      { titulo: "ESPERAME", archivo: "Audios/ESPERAME.mp3" },
+      { titulo: "Explosión de iquitos- Ritmo de mi tierra", archivo: "Audios/Explosión de iquitos- Ritmo de mi tierra.mp3" },
+      { titulo: "Flor Cautivadora", archivo: "Audios/Flor Cautivadora.mp3" },
+      { titulo: "HAY CARIÑO, BOQUITA DE CARAMELO", archivo: "Audios/HAY CARIÑO, BOQUITA DE CARAMELO.mp3" },
+      { titulo: "MIX ANCASHINO", archivo: "Audios/MIX ANCASHINO.mp3" },
+      { titulo: "MIX CORTAVENAS Y UN BESO TUYO", archivo: "Audios/MIX CORTAVENAS Y UN BESO TUYO.mp3" },
+      { titulo: "MIX GUISELA LAVADO", archivo: "Audios/MIX GUISELA LAVADO.mp3" },
+      { titulo: "MIX VECINITA", archivo: "Audios/MIX VECINITA.mp3" },
+      { titulo: "Orquesta La Bella Luz - Mix Quiero Ser Feliz", archivo: "Audios/Orquesta La Bella Luz - Mix Quiero Ser Feliz.mp3" },
+      { titulo: "SI NO REGRESO CALLATE", archivo: "Audios/SI NO REGRESO CALLATE.mp3" },
+      { titulo: "Vengo Solterito", archivo: "Audios/Vengo Solterito.mp3" },
+      { titulo: "Y Que Pasó - Orquesta La Bella Luz", archivo: "Audios/Y Que Pasó - Orquesta La Bella Luz.mp3" }
+    ];
+
+    const contenedor = document.getElementById("lista-pistas");
+    pistas.forEach((pista) => {
+      const item = document.createElement("div");
+      item.className = "pista-item";
+
+      const titulo = document.createElement("div");
+      titulo.className = "pista-titulo";
+      titulo.textContent = pista.titulo;
+
+      const reproductor = document.createElement("audio");
+      reproductor.controls = true;
+      reproductor.preload = "none";
+
+      const fuente = document.createElement("source");
+      fuente.src = encodeURI(pista.archivo);
+      fuente.type = "audio/mpeg";
+
+      reproductor.appendChild(fuente);
+      item.appendChild(titulo);
+      item.appendChild(reproductor);
+      contenedor.appendChild(item);
+    });
+
+    const canvas = document.getElementById("canvas-navidad");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const simbolos = ["❄", "✦", "✧", "•"];
+    const colores = [
+      "rgba(255, 255, 255, 0.92)",
+      "rgba(253, 224, 71, 0.92)",
+      "rgba(248, 113, 113, 0.88)",
+      "rgba(74, 222, 128, 0.88)"
+    ];
+
+    const particulas = Array.from({ length: 95 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 10 + 7,
+      vy: Math.random() * 1.25 + 0.5,
+      vx: (Math.random() - 0.5) * 0.6,
+      color: colores[Math.floor(Math.random() * colores.length)],
+      simbolo: simbolos[Math.floor(Math.random() * simbolos.length)],
+      angulo: Math.random() * Math.PI * 2
+    }));
+
+    function animarNavidad() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particulas) {
+        p.angulo += 0.018;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.angulo) * 0.45;
+
+        if (p.y > height + 16) {
+          p.y = -16;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 16) p.x = -16;
+        if (p.x < -16) p.x = width + 16;
+
+        ctx.font = `${p.size}px Arial, sans-serif`;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.fillText(p.simbolo, p.x, p.y);
+      }
+      requestAnimationFrame(animarNavidad);
+    }
+
+    animarNavidad();
+  </script>
+</body>
+</html>
